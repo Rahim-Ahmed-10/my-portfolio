@@ -6,8 +6,8 @@ import { resumeUrl } from '../data/config';
 const NAV_ITEMS = [
   { label: 'About', id: 'about' },
   { label: 'Stack', id: 'stack' },
-  { label: 'Education', id: 'education' },
   { label: 'Projects', id: 'projects' },
+  { label: 'Education', id: 'education' },
   { label: 'Contact', id: 'contact' },
 ];
 
@@ -94,11 +94,10 @@ const Navbar = () => {
     >
       <nav
         aria-label="Primary Navigation"
-        className={`max-w-7xl mx-auto flex items-center justify-between px-5 md:px-6 py-2.5 rounded-full transition-colors duration-300 border ${
-          scrolled
+        className={`max-w-7xl mx-auto flex items-center justify-between px-5 md:px-6 py-2.5 rounded-full transition-colors duration-300 border ${scrolled
             ? 'bg-slate-950/90 backdrop-blur-xl border-slate-700/70 shadow-lg'
             : 'bg-slate-950/65 backdrop-blur-md border-white/10'
-        }`}
+          }`}
       >
         {/* Brand Identity */}
         <a
@@ -115,7 +114,7 @@ const Navbar = () => {
               Md Rahim Miah
             </span>
             <span className="text-[11px] font-mono text-slate-400">
-              Full-Stack Web Developer
+              Full-Stack Developer
             </span>
           </div>
         </a>
@@ -130,9 +129,8 @@ const Navbar = () => {
                 href={`#${item.id}`}
                 onClick={(e) => handleSmoothScroll(e, item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                  isActive ? 'text-cyan-300' : 'text-slate-400 hover:text-slate-100'
-                }`}
+                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${isActive ? 'text-cyan-300' : 'text-slate-400 hover:text-slate-100'
+                  }`}
               >
                 {isActive && (
                   <motion.span
@@ -202,11 +200,10 @@ const Navbar = () => {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleSmoothScroll(e, item.id)}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${isActive
                       ? 'bg-cyan-500/15 text-cyan-300'
                       : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </a>

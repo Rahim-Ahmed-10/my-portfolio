@@ -4,30 +4,33 @@ import {
   FaTimes,
   FaExternalLinkAlt,
   FaGithub,
-  FaServer
+  FaServer,
 } from 'react-icons/fa';
 import StackBreakdown from './StackBreakdown';
 
 const ProjectDetailsModal = ({ project, onClose }) => {
   // Lock body scroll while modal is open
   useEffect(() => {
-    if (project) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!project) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
     };
   }, [project]);
 
   // Dismiss on Escape key
   useEffect(() => {
+    if (!project) return;
+
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && project) {
+      if (e.key === 'Escape') {
         onClose();
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [project, onClose]);
@@ -44,35 +47,35 @@ const ProjectDetailsModal = ({ project, onClose }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 pt-20 sm:pt-24 bg-slate-950/85 backdrop-blur-md overflow-hidden"
+          className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 pt-20 sm:pt-24 bg-black/80 backdrop-blur-md overflow-hidden"
         >
           <motion.div
-            key={project.id}
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            key={project.id ?? project.title}
+            initial={{ opacity: 0, scale: 0.97, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 16 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
+            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="relative w-full max-w-3xl max-h-[88vh] bg-slate-950 border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="relative w-full max-w-3xl max-h-[86vh] bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="px-5 sm:px-7 py-4 border-b border-white/10 flex items-center justify-between gap-4 shrink-0 bg-slate-950">
+            <div className="px-5 sm:px-7 py-4 border-b border-white/10 flex items-center justify-between gap-4 shrink-0 bg-[#0a0a0a]">
               <div className="flex items-center gap-3 min-w-0">
                 <h3
                   id="project-modal-title"
-                  className="text-lg sm:text-xl font-bold text-slate-100 truncate"
+                  className="text-lg sm:text-xl font-semibold tracking-tight text-slate-100 truncate"
                 >
                   {project.title}
                 </h3>
                 <span
                   className={`shrink-0 text-[11px] font-mono px-2.5 py-0.5 rounded-md border ${
                     isFullStack
-                      ? 'text-cyan-300 bg-cyan-950/50 border-cyan-500/30'
+                      ? 'text-cyan-300 bg-cyan-950/40 border-cyan-500/30'
                       : 'text-slate-300 bg-slate-900 border-white/10'
                   }`}
                 >
@@ -83,7 +86,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/10 transition-colors cursor-pointer shrink-0"
                 title="Close (ESC)"
                 aria-label="Close project details"
               >
@@ -97,29 +100,35 @@ const ProjectDetailsModal = ({ project, onClose }) => {
               className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 custom-scrollbar"
             >
               {/* Preview Image */}
-              <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/10 bg-slate-900">
-                <img
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  className="w-full h-full object-cover object-top"
-                  loading="eager"
-                />
-              </div>
+              {project.image && (
+                <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/10 bg-slate-900">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    className="w-full h-full object-cover object-top"
+                    loading="eager"
+                  />
+                </div>
+              )}
 
               {/* Problem & Overview */}
-              <div className="space-y-2">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-cyan-400">
-                  Problem & Overview
-                </h4>
-                <p className="text-slate-200 text-sm leading-relaxed">
-                  {project.problem}
-                </p>
-                {project.description && project.description !== project.problem && (
-                  <p className="text-slate-400 text-sm leading-relaxed">
-                    {project.description}
-                  </p>
-                )}
-              </div>
+              {(project.problem || project.description) && (
+                <div className="space-y-2">
+                  <h4 className="font-mono text-[11px] uppercase tracking-wider text-cyan-400">
+                    Problem &amp; Overview
+                  </h4>
+                  {project.problem && (
+                    <p className="text-slate-200 text-sm leading-relaxed">
+                      {project.problem}
+                    </p>
+                  )}
+                  {project.description && project.description !== project.problem && (
+                    <p className="text-slate-400 text-sm leading-relaxed">
+                      {project.description}
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* Architecture & Tech Stack */}
               <div className="space-y-2.5">
@@ -139,9 +148,9 @@ const ProjectDetailsModal = ({ project, onClose }) => {
                     Key Features
                   </h4>
                   <ul className="space-y-2 text-sm text-slate-300">
-                    {project.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <span className="text-cyan-400 mt-1 select-none">•</span>
+                    {project.features.map((feature, idx) => (
+                      <li key={`${feature}-${idx}`} className="flex items-start gap-2.5">
+                        <span className="text-cyan-400 mt-1 select-none shrink-0">•</span>
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -151,9 +160,9 @@ const ProjectDetailsModal = ({ project, onClose }) => {
 
               {/* Technical Challenge & Resolution */}
               {(project.challenges || project.resolution) && (
-                <div className="rounded-xl bg-slate-900/70 border border-white/10 p-4 sm:p-5 space-y-3">
+                <div className="rounded-xl bg-slate-900/60 border border-white/10 p-4 sm:p-5 space-y-3">
                   <h4 className="font-mono text-[11px] uppercase tracking-wider text-cyan-400">
-                    Technical Challenge & Resolution
+                    Technical Challenge &amp; Resolution
                   </h4>
                   {project.challenges && (
                     <div className="space-y-1">
@@ -192,7 +201,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
             </div>
 
             {/* Footer Links */}
-            <div className="px-5 sm:px-7 py-4 bg-slate-950 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="px-5 sm:px-7 py-4 bg-[#0a0a0a] border-t border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
               <div className="flex flex-wrap items-center gap-2.5">
                 {project.githubClient && (
                   <a

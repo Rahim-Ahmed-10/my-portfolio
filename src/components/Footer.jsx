@@ -1,12 +1,82 @@
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaFacebook, FaWhatsapp } from 'react-icons/fa';
+import {
+  FaLinkedinIn,
+  FaGithub,
+  FaFacebookF,
+  FaWhatsapp,
+  FaDownload,
+  FaArrowUp,
+} from 'react-icons/fa6';
 import { resumeUrl } from '../data/config';
+
+const SITEMAP_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Education', href: '#education' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+];
+
+const SOCIAL_LINKS = [
+  {
+    name: 'LinkedIn',
+    icon: <FaLinkedinIn />,
+    href: 'https://www.linkedin.com/in/rahimahmed01',
+    external: true,
+  },
+  {
+    name: 'GitHub',
+    icon: <FaGithub />,
+    href: 'https://github.com/Rahim-Ahmed-10',
+    external: true,
+  },
+  {
+    name: 'Facebook',
+    icon: <FaFacebookF />,
+    href: 'https://www.facebook.com/profile.php?id=100071816113262',
+    external: true,
+  },
+  {
+    name: 'WhatsApp',
+    icon: <FaWhatsapp />,
+    href: 'https://wa.me/8801690123104',
+    external: true,
+  },
+  {
+    name: 'Resume',
+    icon: <FaDownload />,
+    href: resumeUrl,
+    external: true,
+  },
+];
+
+const formatDhakaTime = () => {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Dhaka',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return '00:00';
+  }
+};
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const location = useLocation();
   const navigate = useNavigate();
+  const [dhakaTime, setDhakaTime] = useState(formatDhakaTime);
+
+  useEffect(() => {
+    setDhakaTime(formatDhakaTime());
+    const timer = setInterval(() => {
+      setDhakaTime(formatDhakaTime());
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleSectionLink = (e, href) => {
     if (!href.startsWith('#')) return;
@@ -18,158 +88,118 @@ const Footer = () => {
     }
     const el = document.getElementById(id);
     if (el) {
-      const y = el.getBoundingClientRect().top + window.pageYOffset - 110;
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 104;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
-  const navLinks = [
-    { label: 'Home', href: '#hero' },
-    { label: 'About', href: '#about' },
-    { label: 'Stack', href: '#stack' },
-    { label: 'Education', href: '#education' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Resume', href: resumeUrl, isExternal: true },
-    { label: 'Contact', href: '#contact' },
-  ];
-
-  const socialLinks = [
-    {
-      name: 'GitHub',
-      icon: <FaGithub />,
-      href: 'https://github.com/Rahim-Ahmed-10',
-      color: 'hover:text-cyan-300 hover:border-cyan-400/60 hover:shadow-[0_0_20px_rgba(0,240,255,0.4)]'
-    },
-    {
-      name: 'LinkedIn',
-      icon: <FaLinkedin />,
-      href: 'https://www.linkedin.com/in/rahimahmed01',
-      color: 'hover:text-blue-400 hover:border-blue-400/60 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]'
-    },
-    {
-      name: 'Facebook',
-      icon: <FaFacebook />,
-      href: 'https://www.facebook.com/profile.php?id=100071816113262',
-      color: 'hover:text-blue-500 hover:border-blue-500/60 hover:shadow-[0_0_20px_rgba(24,119,242,0.4)]'
-    },
-    {
-      name: 'WhatsApp',
-      icon: <FaWhatsapp />,
-      href: 'https://wa.me/8801690123104',
-      color: 'hover:text-emerald-400 hover:border-emerald-400/60 hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]'
-    },
-  ];
+  const handleScrollTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <footer className="relative z-10 pt-20 pb-12 px-4 sm:px-6 md:px-10 lg:px-12 border-t border-white/10 bg-slate-950/90 backdrop-blur-2xl overflow-hidden">
-
-      {/* Spider-Web / Cyber-Grid Matrix Background */}
-      <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#00f0ff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,240,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,240,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none" />
-
-      {/* Kinetic Background Ambient Lights */}
-      <motion.div
-        animate={{
-          x: [0, 40, -40, 0],
-          y: [0, -30, 30, 0],
-          opacity: [0.15, 0.25, 0.15]
-        }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/2 -left-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-[150px] pointer-events-none"
-      />
-
-      <motion.div
-        animate={{
-          x: [0, -50, 50, 0],
-          y: [0, 40, -40, 0],
-          opacity: [0.15, 0.3, 0.15]
-        }}
-        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-0 -right-24 w-96 h-96 bg-purple-500/20 rounded-full blur-[150px] pointer-events-none"
-      />
-
-      {/* Holographic Top Border Accent */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent pointer-events-none" />
-
-      <div className="max-w-[1440px] mx-auto space-y-12 relative z-10">
-
-        {/* Main Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-12 border-b border-white/10">
-
-          {/* Col 1: Brand Info & Identity */}
-          <div className="lg:col-span-5 space-y-3.5 text-left">
-            <a href="#hero" onClick={(e) => handleSectionLink(e, '#hero')} className="inline-flex items-center gap-3.5 group cursor-pointer select-none">
-              <div className="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-slate-950 border border-cyan-400/60 font-mono font-black text-white text-xl shadow-[0_0_20px_rgba(0,240,255,0.35)] group-hover:border-cyan-300 group-hover:scale-105 transition-all duration-300 overflow-hidden">
-                <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 via-white to-purple-400">
-                  R
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 via-blue-500/10 to-purple-600/30 opacity-80 group-hover:opacity-100 transition-opacity" />
-              </div>
-
-              <div className="flex flex-col">
-                <span className="text-sm font-black uppercase tracking-[0.2em] text-slate-100 group-hover:text-cyan-300 transition-colors">
-                  Md Rahim Miah
-                </span>
-                <span className="text-[10px] font-mono font-bold tracking-widest text-cyan-400/90 uppercase">
-                  Full Stack Developer
-                </span>
-              </div>
-            </a>
-            <p className="text-slate-400 text-xs leading-relaxed max-w-md font-sans font-normal">
-              Architecting resilient full-stack applications and interactive frontends with modern digital precision.
+    <footer className="relative z-10 border-t border-white/10 bg-[#0a0a0a] text-slate-300 pt-14 sm:pt-16 pb-8 px-4 sm:px-6 md:px-10 lg:px-12 overflow-x-clip">
+      <div className="max-w-7xl mx-auto">
+        {/* Top 3-Column Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 pb-12 sm:pb-14">
+          {/* Col 1: Sitemap */}
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-500 mb-4">
+              Sitemap
             </p>
+            <ul className="space-y-2.5">
+              {SITEMAP_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleSectionLink(e, item.href)}
+                    className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-slate-300 hover:text-cyan-300 transition-colors"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-cyan-400/0 group-hover:bg-cyan-400 transition-colors" />
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Col 2: Navigation Links Container */}
-          <div className="lg:col-span-4 flex flex-wrap justify-center gap-2">
-            {navLinks.map((link) => (
-              <motion.a
-                key={link.label}
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                href={link.href}
-                onClick={link.isExternal ? undefined : (e) => handleSectionLink(e, link.href)}
-                target={link.isExternal ? "_blank" : "_self"}
-                rel={link.isExternal ? "noopener noreferrer" : undefined}
-                className="px-4 py-2 rounded-xl bg-slate-900/80 border border-white/10 hover:border-cyan-400/50 text-slate-300 hover:text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest transition-all duration-300 shadow-md backdrop-blur-md"
-              >
-                {link.label}
-              </motion.a>
-            ))}
+          {/* Col 2: Elsewhere */}
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-500 mb-4">
+              Elsewhere
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target={social.external ? '_blank' : undefined}
+                  rel={social.external ? 'noopener noreferrer' : undefined}
+                  aria-label={social.name}
+                  title={social.name}
+                  className="w-9 h-9 rounded-full bg-slate-900/90 border border-white/15 hover:border-cyan-400/60 hover:bg-slate-800/90 text-slate-300 hover:text-cyan-300 flex items-center justify-center text-xs transition-all duration-200"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Col 3: Social Badges */}
-          <div className="lg:col-span-3 flex justify-center lg:justify-end items-center gap-3">
-            {socialLinks.map((social) => (
-              <motion.a
-                key={social.name}
-                whileHover={{ scale: 1.12, y: -3 }}
-                whileTap={{ scale: 0.95 }}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.name}
-                className={`w-11 h-11 rounded-xl bg-slate-900/90 border border-white/10 flex items-center justify-center text-slate-300 text-lg transition-all duration-300 backdrop-blur-md ${social.color}`}
-              >
-                {social.icon}
-              </motion.a>
-            ))}
+          {/* Col 3: Right Now */}
+          <div className="sm:text-right">
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-500 mb-4">
+              Right Now
+            </p>
+            <div className="inline-flex sm:flex-col sm:items-end items-center gap-2 sm:gap-1.5 text-xs">
+              <div className="inline-flex items-center gap-2 text-slate-200 font-medium">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                <span>
+                  It&apos;s{' '}
+                  <span className="font-mono text-slate-100">{dhakaTime}</span>{' '}
+                  in Dhaka (UTC+6).
+                </span>
+              </div>
+              <p className="text-slate-400">
+                Open to full-stack &amp; remote roles.
+              </p>
+            </div>
           </div>
-
         </div>
 
-        {/* Bottom System Status Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between text-[10px] font-mono font-bold tracking-[0.25em] text-slate-500 gap-4 text-center">
-          <p className="uppercase">
-            © {currentYear} // <span className="text-slate-300">Md Rahim Miah</span> // All Rights Reserved
+        {/* Editorial Display Wordmark */}
+        <div className="border-y border-white/10 py-6 sm:py-8 select-none overflow-hidden">
+          <div className="relative flex items-center justify-center">
+            <div className="relative inline-block text-center font-sans font-extrabold uppercase tracking-[-0.045em] leading-[0.9] text-[clamp(3.2rem,17.5vw,13rem)] bg-gradient-to-b from-slate-100 via-slate-200 to-slate-500 bg-clip-text text-transparent">
+              <span>RAHIM</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex items-center justify-center align-super -ml-1 sm:-ml-2 w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full border border-cyan-400/70 bg-cyan-400/10"
+              >
+                <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-cyan-300" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright & Back to Top */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500">
+          <p>
+            &copy; {currentYear} MD RAHIM MIAH
           </p>
 
-          <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-emerald-400/90 uppercase tracking-widest">System Online & Operational</span>
-          </div>
+          <a
+            href="#hero"
+            onClick={handleScrollTop}
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/70 border border-white/10 hover:border-cyan-400/40 text-slate-400 hover:text-cyan-300 transition-colors"
+          >
+            <span>Back to Top</span>
+            <FaArrowUp className="text-[10px] transition-transform duration-200 group-hover:-translate-y-0.5" />
+          </a>
         </div>
-
       </div>
     </footer>
   );

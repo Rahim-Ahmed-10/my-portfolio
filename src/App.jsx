@@ -10,8 +10,8 @@ import 'lenis/dist/lenis.css';
 const AmbientBackground = lazy(() => import('./components/AmbientBackground'));
 const About = lazy(() => import('./components/About'));
 const Skills = lazy(() => import('./components/Skills'));
-const Education = lazy(() => import('./components/Education'));
 const Projects = lazy(() => import('./components/Projects'));
+const Education = lazy(() => import('./components/Education'));
 const AllProjectsView = lazy(() => import('./components/AllProjectsView'));
 const Contact = lazy(() => import('./components/Contact'));
 const Footer = lazy(() => import('./components/Footer'));
@@ -23,8 +23,8 @@ const Home = () => (
     <Suspense fallback={<div className="min-h-screen" />}>
       <About />
       <Skills />
-      <Education />
       <Projects />
+      <Education />
       <Contact />
     </Suspense>
   </>
@@ -92,7 +92,7 @@ function App() {
       </Suspense>
 
       <Navbar />
-      
+
       <main className="relative z-10 pt-32 pb-20">
         <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-mono text-cyan-400 text-sm">INITIALIZING SYSTEM...</div>}>
           <Routes>
