@@ -1,14 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { resumeUrl } from '../data/config';
 
 const NAV_ITEMS = [
-  { label: 'ABOUT', id: 'about' },
-  { label: 'STACK', id: 'stack' },
-  { label: 'EDUCATION', id: 'education' },
-  { label: 'PROJECTS', id: 'projects' },
-  { label: 'CONTACT', id: 'contact' },
+  { label: 'About', id: 'about' },
+  { label: 'Stack', id: 'stack' },
+  { label: 'Education', id: 'education' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Contact', id: 'contact' },
 ];
 
 const Navbar = () => {
@@ -18,34 +18,38 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState('about');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Scroll Detection for Glass Background Transition
+  // Only trigger state update when scroll crosses threshold
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const isScrolled = window.scrollY > 24;
+      setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
     };
-    window.addEventListener('scroll', handleScroll);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Intersection Observer for Active Section Tracking
+  // Track active section while on home page
   useEffect(() => {
-    if (location.pathname === '/projects') {
+    if (location.pathname !== '/') {
       return undefined;
     }
 
-    const handleObserver = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(handleObserver, {
-      root: null,
-      rootMargin: '-20% 0px -50% 0px',
-      threshold: 0.2,
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: 0.15,
+      }
+    );
 
     NAV_ITEMS.forEach((item) => {
       const el = document.getElementById(item.id);
@@ -55,81 +59,86 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, [location.pathname]);
 
-  const handleSmoothScroll = (e, id) => {
-    e.preventDefault();
-    setActiveSection(id);
-    setIsMobileMenuOpen(false);
+  const handleSmoothScroll = useCallback(
+    (e, id) => {
+      e.preventDefault();
+      setActiveSection(id);
+      setIsMobileMenuOpen(false);
 
-    if (location.pathname !== '/') {
-      navigate(id === 'hero' ? '/' : `/#${id}`);
-      return;
-    }
+      if (location.pathname !== '/') {
+        navigate(id === 'hero' ? '/' : `/#${id}`);
+        return;
+      }
 
-    const targetElement = document.getElementById(id);
-    if (targetElement) {
-      const yOffset = -110; // Header height compensation to prevent overlapping
-      const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
+      const targetElement = document.getElementById(id);
+      if (targetElement) {
+        const headerOffset = 104;
+        const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: Math.max(0, elementPosition - headerOffset),
+          behavior: 'smooth',
+        });
+      }
+    },
+    [location.pathname, navigate]
+  );
+
+  const currentSection = location.pathname === '/projects' ? 'projects' : activeSection;
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="fixed top-0 left-0 w-full z-[100] px-4 md:px-8 xl:px-12 py-3 transition-all duration-300 pointer-events-auto"
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className="fixed top-0 left-0 w-full z-50 px-4 md:px-8 xl:px-12 py-3"
     >
-      <div
-        className={`max-w-[1440px] mx-auto flex items-center justify-between px-6 py-3 rounded-full transition-all duration-500 border ${
+      <nav
+        aria-label="Primary Navigation"
+        className={`max-w-7xl mx-auto flex items-center justify-between px-5 md:px-6 py-2.5 rounded-full transition-colors duration-300 border ${
           scrolled
-            ? 'bg-slate-950/90 backdrop-blur-2xl border-cyan-500/30 shadow-[0_10px_35px_rgba(0,0,0,0.9),0_0_20px_rgba(0,240,255,0.15)]'
-            : 'bg-slate-900/50 backdrop-blur-md border-white/10 shadow-lg'
+            ? 'bg-slate-950/90 backdrop-blur-xl border-slate-700/70 shadow-lg'
+            : 'bg-slate-950/65 backdrop-blur-md border-white/10'
         }`}
       >
-        {/* Crystal Clear Brand Logo */}
+        {/* Brand Identity */}
         <a
           href="#hero"
           onClick={(e) => handleSmoothScroll(e, 'hero')}
-          className="flex items-center gap-3.5 group cursor-pointer select-none"
+          className="flex items-center gap-3 group select-none"
         >
-          <div className="relative flex items-center justify-center w-10 h-10 rounded-2xl bg-slate-950 border border-cyan-400/60 font-mono font-black text-white text-lg shadow-[0_0_20px_rgba(0,240,255,0.4)] group-hover:border-cyan-300 group-hover:scale-105 transition-all duration-300 overflow-hidden">
-            <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 via-white to-purple-400 drop-shadow-[0_2px_8px_rgba(0,240,255,0.8)]">
-              R
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 via-blue-500/10 to-purple-600/30 opacity-80 group-hover:opacity-100 transition-opacity" />
-            <div className="absolute -inset-1 rounded-2xl bg-cyan-400/30 blur-md opacity-40 group-hover:opacity-80 transition-opacity" />
-          </div>
+          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 border border-cyan-500/40 font-mono text-sm font-bold text-cyan-300 group-hover:border-cyan-400 transition-colors">
+            RM
+          </span>
 
-          <div className="flex flex-col">
-            <span className="text-xs xl:text-sm font-black uppercase tracking-[0.2em] text-slate-100 group-hover:text-cyan-300 transition-colors">
+          <div className="flex flex-col leading-tight">
+            <span className="text-sm font-semibold tracking-tight text-slate-100 group-hover:text-cyan-300 transition-colors">
               Md Rahim Miah
             </span>
-            <span className="text-[9px] xl:text-[10px] font-mono font-bold tracking-widest text-cyan-400/90 uppercase">
-              Full Stack Developer
+            <span className="text-[11px] font-mono text-slate-400">
+              Full-Stack Web Developer
             </span>
           </div>
         </a>
 
-        {/* Desktop Smooth Navigation Capsule */}
-        <div className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-full bg-slate-950/90 backdrop-blur-2xl border border-white/10 relative">
+        {/* Desktop Navigation Links */}
+        <div className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-slate-900/80 border border-white/10">
           {NAV_ITEMS.map((item) => {
-            const currentSection = location.pathname === '/projects' ? 'projects' : activeSection;
             const isActive = currentSection === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => handleSmoothScroll(e, item.id)}
-                className={`relative px-5 xl:px-6 py-2 rounded-full text-[10px] xl:text-[11px] font-mono font-bold uppercase tracking-[0.18em] transition-all duration-300 select-none cursor-pointer ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   isActive ? 'text-cyan-300' : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
                 {isActive && (
-                  <motion.div
-                    layoutId="smoothActivePill"
-                    className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 border border-cyan-400/60 rounded-full shadow-[0_0_20px_rgba(0,240,255,0.35)]"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                  <motion.span
+                    layoutId="activeNavPill"
+                    className="absolute inset-0 rounded-full bg-cyan-500/15 border border-cyan-400/40"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -138,39 +147,33 @@ const Navbar = () => {
           })}
         </div>
 
-        {/* Action Buttons */}
-        <div className="hidden md:flex items-center gap-3 xl:gap-4">
-          <motion.a
+        {/* Desktop Action Buttons */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <a
             href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-5 py-2.5 rounded-full border border-white/20 hover:border-cyan-400/50 text-[11px] font-mono font-bold uppercase tracking-widest text-slate-200 hover:text-white bg-slate-900/40 hover:bg-slate-800/60 transition-all duration-300 shadow-sm"
+            className="px-4 py-2 rounded-full border border-white/15 hover:border-slate-400/50 text-xs font-medium text-slate-200 hover:text-white transition-colors"
           >
             Resume
-          </motion.a>
+          </a>
 
-          <motion.a
+          <a
             href="#contact"
             onClick={(e) => handleSmoothScroll(e, 'contact')}
-            whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(0, 240, 255, 0.6)' }}
-            whileTap={{ scale: 0.95 }}
-            className="relative px-6 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-[11px] font-mono font-black uppercase tracking-widest transition-all duration-300 shadow-[0_0_15px_rgba(0,240,255,0.4)] overflow-hidden group cursor-pointer"
+            className="px-4 py-2 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-semibold transition-colors"
           >
-            <span className="relative z-10 flex items-center gap-2">
-              <span>Hire Me</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-950 animate-ping" />
-            </span>
-            <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-          </motion.a>
+            Contact
+          </a>
         </div>
 
-        {/* Mobile Menu Toggle Button */}
+        {/* Mobile Menu Button */}
         <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyan-400 transition-colors"
-          aria-label="Toggle Navigation"
+          type="button"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          className="lg:hidden p-2 rounded-xl bg-slate-900 border border-white/10 text-slate-200 hover:text-cyan-300 transition-colors"
+          aria-expanded={isMobileMenuOpen}
+          aria-label="Toggle navigation menu"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {isMobileMenuOpen ? (
@@ -180,42 +183,51 @@ const Navbar = () => {
             )}
           </svg>
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="lg:hidden mt-3 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-cyan-500/30 p-5 flex flex-col gap-3 shadow-2xl"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden max-w-7xl mx-auto mt-2.5 rounded-2xl bg-slate-950/95 backdrop-blur-xl border border-white/10 p-4 flex flex-col gap-2 shadow-xl"
           >
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleSmoothScroll(e, item.id)}
-                className="text-xs font-mono font-bold uppercase tracking-widest text-slate-300 hover:text-cyan-400 py-2 border-b border-white/5 transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="flex gap-3 pt-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = currentSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleSmoothScroll(e, item.id)}
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-cyan-500/15 text-cyan-300'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+
+            <div className="grid grid-cols-2 gap-2.5 pt-2 mt-1 border-t border-white/10">
               <a
                 href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 text-center py-2.5 text-xs font-mono font-bold uppercase tracking-widest border border-white/20 rounded-xl text-slate-200"
+                className="text-center py-2 text-xs font-medium border border-white/15 rounded-xl text-slate-200 hover:bg-white/5 transition-colors"
               >
                 Resume
               </a>
               <a
                 href="#contact"
                 onClick={(e) => handleSmoothScroll(e, 'contact')}
-                className="flex-1 text-center py-2.5 text-xs font-mono font-bold uppercase tracking-widest bg-cyan-400 text-slate-950 rounded-xl shadow-[0_0_15px_rgba(0,240,255,0.4)]"
+                className="text-center py-2 text-xs font-semibold bg-cyan-400 hover:bg-cyan-300 text-slate-950 rounded-xl transition-colors"
               >
-                Hire Me
+                Contact
               </a>
             </div>
           </motion.div>

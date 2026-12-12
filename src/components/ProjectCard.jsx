@@ -1,30 +1,42 @@
 import { motion } from 'framer-motion';
-import { FaExternalLinkAlt, FaGithub, FaServer } from 'react-icons/fa';
-import StackBreakdown from './StackBreakdown';
+import { FaGithub, FaServer } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 /**
- * Clean project card displaying problem solved, layered stack, key features, and technical challenge/resolution.
+ * Balanced project card: keeps a clean reference look while surfacing
+ * core problem, tech stack, key highlights, and details trigger.
  */
 const ProjectCard = ({ project, index = 0, onSelect, showRepoLinks = false }) => {
-  const isFullStack = project.category === 'Full-Stack' || Boolean(project.githubServer);
+  const stackItems =
+    Array.isArray(project.techStack) && project.techStack.length > 0
+      ? project.techStack
+      : project.stackLayers
+        ? Object.values(project.stackLayers).flat().filter(Boolean)
+        : [];
+
+  const stackText = stackItems.slice(0, 5).join(', ');
+  const summaryText = project.problem || project.description || '';
+  const highlights = Array.isArray(project.features) ? project.features.slice(0, 2) : [];
+  const keyHighlight = project.resolution || project.challenges || '';
+  const repoUrl = project.githubClient || project.githubUrl;
 
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group flex flex-col justify-between h-full bg-slate-950/85 border border-white/10 hover:border-cyan-400/40 rounded-2xl p-5 sm:p-6 transition-colors duration-200"
+      transition={{ duration: 0.35, delay: index * 0.05 }}
+      className="group flex flex-col justify-between h-full rounded-xl bg-slate-950/85 border border-white/10 hover:border-cyan-400/35 p-3.5 sm:p-4 transition-colors duration-200"
       data-purpose="project-card"
     >
-      <div className="space-y-4">
-        {/* Clean Screenshot Preview */}
+      <div className="space-y-3">
+        {/* Top Preview Thumbnail */}
         <button
           type="button"
-          onClick={() => onSelect(project)}
-          className="block w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-white/10 cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/60"
-          aria-label={`Inspect ${project.title} details`}
+          onClick={() => onSelect?.(project)}
+          className="block w-full aspect-[16/9.5] rounded-lg overflow-hidden bg-slate-900 border border-white/10 cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/50"
+          aria-label={`View details for ${project.title}`}
         >
           <img
             src={project.image}
@@ -34,132 +46,116 @@ const ProjectCard = ({ project, index = 0, onSelect, showRepoLinks = false }) =>
           />
         </button>
 
-        {/* Title & Category */}
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-xl font-bold tracking-tight text-slate-100 group-hover:text-cyan-300 transition-colors">
-            <button
-              type="button"
-              onClick={() => onSelect(project)}
-              className="text-left cursor-pointer focus:outline-none"
-            >
-              {project.title}
-            </button>
-          </h3>
+        {/* Title & Tech Stack Line */}
+        <div className="px-0.5 space-y-1">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="text-base font-semibold tracking-tight text-slate-100 group-hover:text-cyan-300 transition-colors line-clamp-1">
+              <button
+                type="button"
+                onClick={() => onSelect?.(project)}
+                className="text-left cursor-pointer focus:outline-none"
+              >
+                {project.title}
+              </button>
+            </h3>
 
-          <span
-            className={`shrink-0 text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-md border ${
-              isFullStack
-                ? 'text-cyan-300 bg-cyan-950/50 border-cyan-500/30'
-                : 'text-slate-300 bg-slate-900 border-white/10'
-            }`}
-          >
-            {isFullStack ? 'Full-Stack' : 'Frontend'}
-          </span>
-        </div>
-
-        {/* Problem Solved */}
-        <p className="text-slate-300 text-sm leading-relaxed">
-          {project.problem || project.description}
-        </p>
-
-        {/* Tech Stack by Layer */}
-        <div className="pt-3 border-t border-white/10">
-          <StackBreakdown
-            stackLayers={project.stackLayers}
-            fallbackStack={project.techStack}
-            compact
-          />
-        </div>
-
-        {/* Key Features */}
-        {Array.isArray(project.features) && project.features.length > 0 && (
-          <div className="pt-3 border-t border-white/10 space-y-1.5">
-            <h4 className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-              Key Features
-            </h4>
-            <ul className="space-y-1 text-xs text-slate-300 leading-relaxed">
-              {project.features.slice(0, 3).map((feature) => (
-                <li key={feature} className="flex items-start gap-2">
-                  <span className="text-cyan-400 mt-0.5 select-none">•</span>
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
+            {project.category && (
+              <span className="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-white/10">
+                {project.category}
+              </span>
+            )}
           </div>
+
+          {stackText && (
+            <p className="text-xs text-cyan-300/80 font-mono line-clamp-1">
+              {stackText}
+            </p>
+          )}
+        </div>
+
+        {/* Summary / Problem */}
+        {summaryText && (
+          <p className="px-0.5 text-xs text-slate-300/90 leading-relaxed line-clamp-2">
+            {summaryText}
+          </p>
         )}
 
-        {/* Technical Challenge & Resolution */}
-        {(project.challenges || project.resolution) && (
-          <div className="pt-3 border-t border-white/10">
-            <div className="border-l-2 border-cyan-500/50 pl-3 space-y-1.5 text-xs leading-relaxed">
-              {project.challenges && (
-                <p className="text-slate-400">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-200 mr-1.5">
-                    Challenge:
-                  </span>
-                  {project.challenges}
-                </p>
-              )}
-              {project.resolution && (
-                <p className="text-slate-300">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-cyan-300 mr-1.5">
-                    Resolution:
-                  </span>
-                  {project.resolution}
-                </p>
-              )}
-            </div>
+        {/* Key Highlights (up to 2 concise points) */}
+        {highlights.length > 0 && (
+          <ul className="px-0.5 pt-2 border-t border-white/10 space-y-1 text-xs text-slate-400">
+            {highlights.map((item) => (
+              <li key={item} className="flex items-start gap-1.5 line-clamp-1">
+                <span className="text-cyan-400 shrink-0">•</span>
+                <span className="truncate">{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {/* Key Challenge / Resolution Note */}
+        {keyHighlight && (
+          <div className="px-0.5 pt-2 border-t border-white/10">
+            <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+              <span className="font-mono uppercase text-[10px] text-slate-200 mr-1">
+                {project.resolution ? 'Solution:' : 'Challenge:'}
+              </span>
+              {keyHighlight}
+            </p>
           </div>
         )}
       </div>
 
-      {/* Action Footer */}
-      <div className="flex flex-wrap items-center gap-2 pt-4 mt-5 border-t border-white/10">
-        {project.livelink && (
-          <a
-            href={project.livelink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 py-2 px-3.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-semibold transition-colors"
-          >
-            <FaExternalLinkAlt className="text-[10px]" />
-            <span>Live Demo</span>
-          </a>
-        )}
+      {/* Bottom Action Row */}
+      <div className="flex items-center justify-between gap-2 pt-3.5 mt-4 px-0.5 border-t border-white/10">
+        <div className="flex items-center gap-3">
+          {project.livelink && (
+            <a
+              href={project.livelink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-cyan-300 hover:text-cyan-200 transition-colors"
+            >
+              <span>Live Demo</span>
+              <FiArrowUpRight className="text-sm" />
+            </a>
+          )}
 
-        {showRepoLinks && project.githubClient && (
-          <a
-            href={project.githubClient}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-200 text-xs font-medium transition-colors"
-            title="Client Source Code"
+          <button
+            type="button"
+            onClick={() => onSelect?.(project)}
+            className="text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
           >
-            <FaGithub className="text-xs" />
-            <span>Client</span>
-          </a>
-        )}
+            Details
+          </button>
+        </div>
 
-        {showRepoLinks && project.githubServer && (
-          <a
-            href={project.githubServer}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-200 text-xs font-medium transition-colors"
-            title="Server Source Code"
-          >
-            <FaServer className="text-xs text-slate-400" />
-            <span>Server</span>
-          </a>
-        )}
+        <div className="flex items-center gap-2.5">
+          {(showRepoLinks || repoUrl) && repoUrl && (
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} GitHub repository`}
+              title="GitHub Repository"
+              className="text-slate-400 hover:text-slate-100 transition-colors"
+            >
+              <FaGithub className="text-sm" />
+            </a>
+          )}
 
-        <button
-          type="button"
-          onClick={() => onSelect(project)}
-          className="ml-auto inline-flex items-center justify-center py-2 px-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-cyan-400/40 text-slate-200 hover:text-cyan-300 text-xs font-medium transition-colors cursor-pointer"
-        >
-          Full Details →
-        </button>
+          {showRepoLinks && project.githubServer && (
+            <a
+              href={project.githubServer}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} server repository`}
+              title="Server Repository"
+              className="text-slate-400 hover:text-slate-100 transition-colors"
+            >
+              <FaServer className="text-xs" />
+            </a>
+          )}
+        </div>
       </div>
     </motion.article>
   );
