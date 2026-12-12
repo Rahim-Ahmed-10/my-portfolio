@@ -1,16 +1,16 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Matter from 'matter-js';
+
+// Ultra-Modern Cyber Glassmorphic Color Palette
+const COLOR_PALETTE = [
+  { bg: 'rgba(15, 23, 42, 0.85)', stroke: '#00f0ff', text: '#38bdf8' },
+  { bg: 'rgba(15, 23, 42, 0.85)', stroke: '#a855f7', text: '#c084fc' },
+  { bg: 'rgba(15, 23, 42, 0.85)', stroke: '#3b82f6', text: '#60a5fa' },
+  { bg: 'rgba(15, 23, 42, 0.85)', stroke: '#34d399', text: '#6ee7b7' },
+];
 
 const PhysicsCanvas = ({ tags = [] }) => {
   const sceneRef = useRef(null);
-
-  // Ultra-Modern Cyber Glassmorphic Color Palette
-  const colorPalette = [
-    { bg: 'rgba(15, 23, 42, 0.85)', stroke: '#00f0ff', text: '#38bdf8' },
-    { bg: 'rgba(15, 23, 42, 0.85)', stroke: '#a855f7', text: '#c084fc' },
-    { bg: 'rgba(15, 23, 42, 0.85)', stroke: '#3b82f6', text: '#60a5fa' },
-    { bg: 'rgba(15, 23, 42, 0.85)', stroke: '#34d399', text: '#6ee7b7' },
-  ];
 
   useEffect(() => {
     if (!sceneRef.current) return;
@@ -62,7 +62,7 @@ const PhysicsCanvas = ({ tags = [] }) => {
       const spawnX = Math.random() * (containerWidth - bodyWidth - 20) + bodyWidth / 2 + 10;
       const spawnY = -30 - i * (isMobile ? 35 : 45);
 
-      const colorScheme = colorPalette[i % colorPalette.length];
+      const colorScheme = COLOR_PALETTE[i % COLOR_PALETTE.length];
 
       const body = Matter.Bodies.rectangle(spawnX, spawnY, bodyWidth, bodyHeight, {
         chamfer: { radius: bodyHeight / 2 },

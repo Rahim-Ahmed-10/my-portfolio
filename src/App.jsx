@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, Suspense, lazy } from 'react';
+import { useEffect, useRef, Suspense, lazy } from 'react';
 import { useLocation, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -63,11 +63,22 @@ function App() {
 
   // Handle hash changes for Back/Forward navigation and scroll to top on route change
   useEffect(() => {
-    if (location.hash && lenisRef.current) {
-      const element = document.querySelector(location.hash);
-      if (element) {
-        lenisRef.current.scrollTo(element, { offset: -100 });
-      }
+    if (location.hash) {
+      let attempts = 0;
+      const tryScrollToHash = () => {
+        const element = document.querySelector(location.hash);
+        if (element) {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(element, { offset: -100 });
+          } else {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        } else if (attempts < 10) {
+          attempts += 1;
+          setTimeout(tryScrollToHash, 80);
+        }
+      };
+      tryScrollToHash();
     } else if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
     }

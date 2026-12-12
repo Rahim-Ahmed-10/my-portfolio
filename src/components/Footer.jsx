@@ -1,10 +1,27 @@
-import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaFacebook, FaWhatsapp } from 'react-icons/fa';
 import { resumeUrl } from '../data/config';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleSectionLink = (e, href) => {
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+    const id = href.slice(1);
+    if (location.pathname !== '/') {
+      navigate(id === 'hero' ? '/' : `/#${id}`);
+      return;
+    }
+    const el = document.getElementById(id);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 110;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
 
   const navLinks = [
     { label: 'Home', href: '#hero' },
@@ -44,7 +61,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative z-10 pt-20 pb-12 px-6 md:px-12 border-t border-white/10 bg-slate-950/90 backdrop-blur-2xl overflow-hidden">
+    <footer className="relative z-10 pt-20 pb-12 px-4 sm:px-6 md:px-10 lg:px-12 border-t border-white/10 bg-slate-950/90 backdrop-blur-2xl overflow-hidden">
 
       {/* Spider-Web / Cyber-Grid Matrix Background */}
       <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#00f0ff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
@@ -81,7 +98,7 @@ const Footer = () => {
 
           {/* Col 1: Brand Info & Identity */}
           <div className="lg:col-span-5 space-y-3.5 text-left">
-            <a href="#hero" className="inline-flex items-center gap-3.5 group cursor-pointer select-none">
+            <a href="#hero" onClick={(e) => handleSectionLink(e, '#hero')} className="inline-flex items-center gap-3.5 group cursor-pointer select-none">
               <div className="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-slate-950 border border-cyan-400/60 font-mono font-black text-white text-xl shadow-[0_0_20px_rgba(0,240,255,0.35)] group-hover:border-cyan-300 group-hover:scale-105 transition-all duration-300 overflow-hidden">
                 <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 via-white to-purple-400">
                   R
@@ -111,8 +128,9 @@ const Footer = () => {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 href={link.href}
+                onClick={link.isExternal ? undefined : (e) => handleSectionLink(e, link.href)}
                 target={link.isExternal ? "_blank" : "_self"}
-                rel={link.isExternal ? "noopener noreferrer" : ""}
+                rel={link.isExternal ? "noopener noreferrer" : undefined}
                 className="px-4 py-2 rounded-xl bg-slate-900/80 border border-white/10 hover:border-cyan-400/50 text-slate-300 hover:text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest transition-all duration-300 shadow-md backdrop-blur-md"
               >
                 {link.label}

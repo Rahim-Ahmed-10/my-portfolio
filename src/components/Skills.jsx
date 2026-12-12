@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import PhysicsCanvas from './PhysicsCanvas';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -70,7 +70,7 @@ const Skills = () => {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
-      className="pt-32 lg:pt-40 pb-24 px-6 max-w-[1440px] mx-auto scroll-mt-36 relative overflow-hidden"
+      className="pt-24 lg:pt-32 pb-20 lg:pb-24 px-4 sm:px-6 md:px-10 lg:px-12 max-w-[1440px] mx-auto scroll-mt-32 relative overflow-hidden"
       data-purpose="skills-grid"
       id="stack"
     >

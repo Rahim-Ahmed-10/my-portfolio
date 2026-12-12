@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FaGraduationCap, FaCalendarAlt, FaBookOpen, FaCertificate, FaExternalLinkAlt, FaAward } from 'react-icons/fa';
 
@@ -54,7 +53,7 @@ const Education = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
-      className="pt-32 lg:pt-40 pb-24 px-6 max-w-[1440px] mx-auto scroll-mt-36 relative overflow-hidden"
+      className="pt-24 lg:pt-32 pb-20 lg:pb-24 px-4 sm:px-6 md:px-10 lg:px-12 max-w-[1440px] mx-auto scroll-mt-32 relative overflow-hidden"
       id="education"
     >
       <div className="absolute top-1/3 left-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />

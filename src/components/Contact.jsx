@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FaLinkedinIn, FaGithub, FaFacebookF, FaWhatsapp, FaEnvelope, FaPhone } from 'react-icons/fa6';
 import { FaMapMarkerAlt } from 'react-icons/fa';
@@ -51,7 +50,7 @@ const Contact = () => {
   ];
 
   return (
-    <section className="pt-32 lg:pt-40 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto scroll-mt-36 relative overflow-hidden" data-purpose="contact-section" id="contact">
+    <section className="pt-24 lg:pt-32 pb-20 lg:pb-24 px-4 sm:px-6 md:px-10 lg:px-12 max-w-[1440px] mx-auto scroll-mt-32 relative overflow-hidden" data-purpose="contact-section" id="contact">
       <Toaster position="bottom-center" />
 
       {/* Background Ambient Cyber Glows */}
@@ -104,15 +103,15 @@ const Contact = () => {
             {/* Direct Contact Cards */}
             <div className="space-y-3.5">
               <a
-                href="mailto:contact@rahimahmed.dev"
+                href="mailto:rahimahmed01690@gmail.com"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 group/item"
               >
-                <div className="w-11 h-11 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg group-hover/item:scale-110 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg shrink-0 group-hover/item:scale-110 transition-transform">
                   <FaEnvelope />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400 block">Direct Email</span>
-                  <span className="text-xs sm:text-sm font-bold text-slate-100 group-hover/item:text-cyan-300 transition-colors">rahimahmed01690@gmail.com</span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-100 group-hover/item:text-cyan-300 transition-colors break-all">rahimahmed01690@gmail.com</span>
                 </div>
               </a>
 

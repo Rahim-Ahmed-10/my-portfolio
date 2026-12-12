@@ -1,7 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { resumeUrl } from '../data/config';
+
+const NAV_ITEMS = [
+  { label: 'ABOUT', id: 'about' },
+  { label: 'STACK', id: 'stack' },
+  { label: 'EDUCATION', id: 'education' },
+  { label: 'PROJECTS', id: 'projects' },
+  { label: 'CONTACT', id: 'contact' },
+];
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -9,14 +17,6 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const navItems = [
-    { label: 'ABOUT', id: 'about' },
-    { label: 'STACK', id: 'stack' },
-    { label: 'EDUCATION', id: 'education' },
-    { label: 'PROJECTS', id: 'projects' },
-    { label: 'CONTACT', id: 'contact' },
-  ];
 
   // Scroll Detection for Glass Background Transition
   useEffect(() => {
@@ -29,6 +29,10 @@ const Navbar = () => {
 
   // Intersection Observer for Active Section Tracking
   useEffect(() => {
+    if (location.pathname === '/projects') {
+      return undefined;
+    }
+
     const handleObserver = (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -43,13 +47,13 @@ const Navbar = () => {
       threshold: 0.2,
     });
 
-    navItems.forEach((item) => {
+    NAV_ITEMS.forEach((item) => {
       const el = document.getElementById(item.id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [location.pathname]);
 
   const handleSmoothScroll = (e, id) => {
     e.preventDefault();
@@ -109,8 +113,9 @@ const Navbar = () => {
 
         {/* Desktop Smooth Navigation Capsule */}
         <div className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-full bg-slate-950/90 backdrop-blur-2xl border border-white/10 relative">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
+          {NAV_ITEMS.map((item) => {
+            const currentSection = location.pathname === '/projects' ? 'projects' : activeSection;
+            const isActive = currentSection === item.id;
             return (
               <a
                 key={item.id}
@@ -186,7 +191,7 @@ const Navbar = () => {
             exit={{ opacity: 0, y: -10 }}
             className="lg:hidden mt-3 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-cyan-500/30 p-5 flex flex-col gap-3 shadow-2xl"
           >
-            {navItems.map((item) => (
+            {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}

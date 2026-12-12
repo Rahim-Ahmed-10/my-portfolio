@@ -1,116 +1,123 @@
 export const projectsData = [
   {
     id: 'edunexus',
-    module: 'Module_01',
     title: 'EduNexus',
     category: 'Full-Stack',
     featured: true,
-    description: 'A unified EdTech platform designed to simplify and modernize school management by bringing students, teachers, academic activities, and administrative operations into one centralized system.',
-    fullDescription: "EduNexus is a full-stack School Management System developed as an EdTech project. The main goal of this project is to reduce dependency on manual and disconnected school management processes by providing a unified digital platform for managing academic and administrative activities. EduNexus connects three primary user roles: Admin, Teacher, and Student, each with specific features and RBAC permissions.",
-    livelink: "https://school-management-system-psi-ten.vercel.app",
-    githubClient: "https://github.com/JubairAhammedJubu/school-management-system",
-    githubServer: "https://github.com/JubairAhammedJubu/EduNexus-Server",
+    problem:
+      'Replaces fragmented spreadsheets and manual school records by centralizing student enrollment, teacher workflows, and administration in one role-based platform.',
+    description:
+      'A unified school management platform connecting administrators, teachers, and students with role-scoped access to academic and administrative operations.',
+    livelink: 'https://school-management-system-psi-ten.vercel.app',
+    githubClient: 'https://github.com/JubairAhammedJubu/school-management-system',
+    githubServer: 'https://github.com/JubairAhammedJubu/EduNexus-Server',
     image: 'https://i.ibb.co.com/Nn7gWS91/Chat-GPT-Image-Sep-26-2026-08-30-31-PM.png',
-    video: '/event-hive-preview.mp4',
-    color: 'cyber-blue',
-    reverse: false,
-    techStack: ['Next.js', 'React', 'Tailwind CSS', 'Better-Auth', 'MongoDB', 'Node.js', 'Express.js'],
-    challenges: "Implementing a secure Role-Based Access Control (RBAC) system while ensuring a seamless user experience for both standard users and administrators. Managing state and real-time updates for event ticketing availability required careful database optimizations.",
-    improvements: "Future updates will include real-time chat for event organizers, automated email notifications for bookings, and a mobile application version.",
-    tags: ['Next.js', 'MongoDB', 'Event Platform']
+    stackLayers: {
+      frontend: ['Next.js', 'React', 'Tailwind CSS'],
+      backend: ['Node.js', 'Express.js'],
+      database: ['MongoDB'],
+      authAndIntegrations: ['Better-Auth']
+    },
+    techStack: ['Next.js', 'React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Better-Auth'],
+    features: [
+      'Separate dashboards and permissions for Admin, Teacher, and Student roles',
+      'Centralized management for classes, academic activities, and student records',
+      'Authenticated sessions and role-based route protection via Better-Auth',
+      'RESTful Express API backed by MongoDB collections'
+    ],
+    challenges:
+      'Keeping role permissions consistent across both the Next.js frontend and Express API endpoints when different user roles share overlapping academic views.',
+    resolution:
+      'Enforced Better-Auth session verification with explicit server-side role middleware and guarded client routes so each role only reads and mutates authorized resources.',
+    improvements:
+      'Add automated email notifications for academic updates and real-time messaging between teachers and students.'
   },
   {
     id: 'medicare-connect',
-    module: 'Module_02',
-    title: 'MediCare',
+    title: 'MediCare Connect',
     category: 'Full-Stack',
     featured: true,
-    description: 'MediCare Connect is a robust digital ecosystem where patients can easily discover specialist doctors, book instant appointments, complete secure payments via Stripe, and receive digital prescriptions.',
-    fullDescription: 'MediCare Connect is a comprehensive digital healthcare platform designed to streamline the interaction between patients, doctors, and administrative staff. It serves as an all-in-one health-tech solution, aiming to make healthcare more accessible, efficient, and transparent. The platform includes features such as appointment scheduling, telemedicine consultations, electronic health records, and real-time notifications for both patients and healthcare providers.',
-    livelink: "https://medicare-connect-client-theta.vercel.app",
-    githubClient: "https://github.com/Rahim-Ahmed-10/medicare-connect-client",
-    githubServer: "https://github.com/Rahim-Ahmed-10/medicare-connect-server",
+    problem:
+      'Removes friction from outpatient booking by letting patients search specialists, reserve open time slots, pay online, and receive digital prescriptions in one place.',
+    description:
+      'A healthcare booking and consultation platform with patient, doctor, and admin portals plus integrated Stripe appointment payments.',
+    livelink: 'https://medicare-connect-client-theta.vercel.app',
+    githubClient: 'https://github.com/Rahim-Ahmed-10/medicare-connect-client',
+    githubServer: 'https://github.com/Rahim-Ahmed-10/medicare-connect-server',
     image: 'https://i.ibb.co.com/Gvj9PVRH/Chat-GPT-Image-Sep-26-2026-10-42-15-PM.png',
-    color: 'cyber-blue',
-    reverse: false,
+    stackLayers: {
+      frontend: ['React 19', 'Next.js', 'Tailwind CSS', 'Framer Motion'],
+      backend: ['Dedicated Server API'],
+      authAndIntegrations: ['Better-Auth', 'Stripe']
+    },
     techStack: ['React 19', 'Next.js', 'Tailwind CSS', 'Better-Auth', 'Stripe', 'Framer Motion'],
-    challenges: "Handling the complex logic behind doctor appointment scheduling, specifically avoiding time-slot conflicts across different time zones. Securely handling Stripe payment processing for appointments was also a significant technical milestone.",
-    improvements: "I plan to introduce AI-based health recommendations, integrate secure video consultation features directly inside the platform, and add comprehensive analytical dashboards for doctors.",
-    tags: ['Healthcare', 'Booking System', 'Full Stack']
-  },
-  {
-    id: 'drivevue-ai',
-    module: 'Module_03',
-    title: 'DriveVue AI',
-    category: 'Full-Stack',
-    featured: true,
-    description: 'An AI-powered automotive and smart driving platform designed to provide intelligent vehicle insights, driver assistance, and seamless user management.',
-    fullDescription: 'DriveVue AI is a modern full-stack web application that integrates artificial intelligence to enhance vehicle discovery and driving analytics. Built with a responsive interface and scalable backend architecture, it offers real-time data processing, smart recommendations, and secure user authentication.',
-    livelink: "https://drivevue-ai-client.vercel.app",
-    githubClient: "https://github.com/Rahim-Ahmed-10/drivevue-ai-client",
-    githubServer: "https://github.com/Rahim-Ahmed-10/drivevue-ai-server",
-    image: 'https://i.ibb.co.com/0RHW9rJb/Drive-Vue-AI-Luxury-Cars-Made-Simple-1.png',
-    color: 'cyber-blue',
-    reverse: false,
-    techStack: ['React', 'Next.js', 'Tailwind CSS', 'Node.js', 'MongoDB', 'AI Integration'],
-    challenges: "Integrating AI responses smoothly into the UI while maintaining fast load times and handling asynchronous API states without lag.",
-    improvements: "Adding voice-command features, real-time vehicle telemetry tracking, and a personalized AI maintenance scheduler.",
-    tags: ['AI Platform', 'Full-Stack', 'Next.js']
-  },
-  {
-    id: 'squadraft',
-    module: 'Module_04',
-    title: 'Squadraft',
-    category: 'Full-Stack',
-    featured: true,
-    description: 'A collaborative team and project management platform built to streamline squad workflows, task tracking, and real-time team coordination.',
-    fullDescription: 'Squadraft is a full-stack team collaboration and workflow management web application designed for modern squads and organizations. It enables teams to organize projects, assign tasks, track progress, and collaborate efficiently through a clean, intuitive, and responsive interface.',
-    livelink: "https://squadraft-client.vercel.app/",
-    githubClient: "https://github.com/Rahim-Ahmed-10/squadraft-client",
-    githubServer: "https://github.com/Rahim-Ahmed-10/Squadcraft-server",
-    image: 'https://i.ibb.co.com/35MQ7VQJ/Squad-Craft-Tactical-Pitch-Hero.png',
-    color: 'cyber-purple',
-    reverse: true,
-    techStack: ['React', 'Next.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
-    challenges: "Designing a responsive team workspace that keeps task states synchronized across multiple users while maintaining smooth UI transitions.",
-    improvements: "Adding real-time WebSocket notifications, role-based workspace permissions, and integrated team chat.",
-    tags: ['Team Collaboration', 'Full-Stack', 'SaaS']
+    features: [
+      'Specialist discovery and instant time-slot appointment scheduling',
+      'Stripe payment integration for booking confirmation',
+      'Role-specific portals for patients, doctors, and clinic administrators',
+      'Digital prescription access and appointment status tracking'
+    ],
+    challenges:
+      'Preventing double-booked time slots across time zones and keeping appointment status synchronized with Stripe payment completion.',
+    resolution:
+      'Validated slot availability on the server prior to checkout and committed confirmed appointment records only after verified payment completion.',
+    improvements:
+      'Add integrated video consultations and analytics views for doctor schedules and patient volume.'
   },
   {
     id: 'suncart',
-    module: 'Module_05',
     title: 'SunCart',
     category: 'Frontend',
     featured: true,
-    description: 'SunCart is a modern, high-performance e-commerce web application specifically curated for summer essentials. Designed to provide a seamless shopping experience with instant filtering, product previews, and dynamic cart state.',
-    fullDescription: 'SunCart is a modern, high-performance e-commerce web application specifically curated for summer essentials. Designed to provide a seamless shopping experience, the platform offers a wide range of products—including UV-protection sunglasses, advanced skincare solutions, and portable cooling devices—to help users stay fresh and protected during the scorching summer months.',
-    livelink: "https://sun-cart-frontend.vercel.app",
-    githubClient: "https://github.com/Rahim-Ahmed-10/SunCart-Frontend",
+    problem:
+      'Delivers a fast, client-side storefront for seasonal essentials where shoppers can filter categories, search products, and inspect items without full-page reloads.',
+    description:
+      'A responsive e-commerce frontend curated for summer essentials with multi-page routing, product filtering, and interactive UI states.',
+    livelink: 'https://sun-cart-frontend.vercel.app',
+    githubClient: 'https://github.com/Rahim-Ahmed-10/SunCart-Frontend',
     image: 'https://i.ibb.co.com/b5Rksmbw/Chat-GPT-Image-Sep-26-2026-11-46-20-PM.png',
-    color: 'cyber-purple',
-    reverse: true,
+    stackLayers: {
+      frontend: ['React', 'Tailwind CSS', 'Vite', 'React Router']
+    },
     techStack: ['React', 'Tailwind CSS', 'Vite', 'React Router'],
-    challenges: "Building a high-performance filtering and search system for hundreds of products without lagging the UI. Ensuring smooth Framer Motion animations without sacrificing rendering speed.",
-    improvements: "Implement a robust backend with secure payment gateways, user wishlists, and order tracking history.",
-    tags: ['E-Commerce', 'Frontend', 'React']
+    features: [
+      'Category filtering and real-time product search across catalog items',
+      'Client-side navigation for product listings and detail views',
+      'Responsive grid layout tuned for mobile and desktop viewports'
+    ],
+    challenges:
+      'Keeping search and category filtering responsive across large product lists without triggering sluggish re-renders.',
+    resolution:
+      'Memoized derived catalog filters and decoupled filter controls from product card components to keep UI updates immediate.',
+    improvements:
+      'Connect a backend API for persistent user wishlists, order history, and checkout processing.'
   },
   {
     id: 'payoo',
-    module: 'Module_06',
     title: 'Payoo',
     category: 'Frontend',
     featured: true,
-    description: 'A modern, secure Mobile Financial Service (MFS) interface prototype engineered for seamless daily transactions, real-time balance tracking, bill payments, and intuitive financial dashboard interactions.',
-    fullDescription: 'Payoo is a prototype for a secure and modern Mobile Financial Service (MFS). It aims to simplify daily financial transactions through an intuitive user interface. The application includes features such as money transfer, bill payments, and real-time balance tracking, all protected by industry-standard security protocols.',
-    livelink: "https://rahim-ahmed-10.github.io/Payoo-project",
-    githubClient: "https://github.com/Rahim-Ahmed-10/Payoo-project",
+    problem:
+      'Prototypes everyday Mobile Financial Service (MFS) workflows—transfers, cash-out, and bill payments—in a clean, mobile-first web interface.',
+    description:
+      'A Mobile Financial Service (MFS) web prototype built with Vanilla JavaScript for core transaction flows and real-time balance updates.',
+    livelink: 'https://rahim-ahmed-10.github.io/Payoo-project',
+    githubClient: 'https://github.com/Rahim-Ahmed-10/Payoo-project',
     image: 'https://i.ibb.co.com/1tqhNNKg/logo.png',
-    color: 'cyber-blue',
-    reverse: false,
+    stackLayers: {
+      frontend: ['JavaScript', 'HTML5', 'CSS3']
+    },
     techStack: ['JavaScript', 'HTML5', 'CSS3'],
-    challenges: "Designing a complex financial User Interface that remains fully responsive and intuitive across all mobile devices while managing DOM interactions entirely with Vanilla JavaScript.",
-    improvements: "Upgrade the prototype to a full React/Next.js stack, add backend integration for real transaction processing, and implement strict JWT-based authentication.",
-    tags: ['MFS Prototype', 'Financial UI', 'Vanilla JS']
-  },
-
+    features: [
+      'Interactive money transfer, cash-out, and utility bill payment flows',
+      'Live client-side balance updates and transaction feedback',
+      'PIN and amount validation before committing UI state changes'
+    ],
+    challenges:
+      'Managing multi-view financial form state, input validation, and balance updates cleanly using only Vanilla JavaScript and direct DOM manipulation.',
+    resolution:
+      'Structured reusable DOM helper functions and centralized balance validation checks prior to updating account totals across views.',
+    improvements:
+      'Migrate to a React/Next.js frontend backed by a REST API with JWT authentication and persistent transaction records.'
+  }
 ];

@@ -1,176 +1,17 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaRocket, FaTerminal } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import { FaArrowRight } from 'react-icons/fa';
 import { projectsData } from '../data/projects';
-import { getTechIcon } from '../utils/techIcons';
+import ProjectCard from './ProjectCard';
 import ProjectDetailsModal from './ProjectDetailsModal';
 
-// Export for backward compatibility
 export const ProjectsModal = ProjectDetailsModal;
-
-// Reusable Featured Project Card Component
-const FeaturedCard = ({ project, index, onSelect }) => {
-  const isFullStack = project.category === 'Full-Stack' || Boolean(project.githubServer);
-
-  return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative flex flex-col h-full"
-      data-purpose="featured-project-card"
-    >
-      {/* Outer Ambient Glow Aura on Hover */}
-      <div
-        className={`absolute -inset-1 rounded-[1.8rem] bg-gradient-to-br ${
-          isFullStack
-            ? 'from-cyan-500/25 via-blue-500/15 to-purple-500/20'
-            : 'from-purple-500/25 via-pink-500/15 to-blue-500/20'
-        } blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
-      />
-
-      {/* Main Glassmorphic Card Container */}
-      <div className="relative flex flex-col justify-between h-full bg-slate-950/85 backdrop-blur-2xl border border-white/10 group-hover:border-cyan-400/50 rounded-2xl sm:rounded-3xl p-5 sm:p-6 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.7)] group-hover:-translate-y-1.5 group-hover:shadow-[0_20px_45px_rgba(0,240,255,0.15)] overflow-hidden">
-        {/* Subtle Cyber Corner Bracket */}
-        <div className="absolute top-0 right-0 w-8 h-8 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-cyan-400/30 group-hover:border-cyan-400 transition-colors" />
-        </div>
-
-        {/* Top: Mac Window Top Bar + Cyber Badge */}
-        <div>
-          <div className="flex items-center justify-between pb-3.5 border-b border-white/5 select-none">
-            {/* Mac 3-dots */}
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block shadow-[0_0_6px_rgba(244,63,94,0.4)]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block shadow-[0_0_6px_rgba(245,158,11,0.4)]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block shadow-[0_0_6px_rgba(16,185,129,0.4)]" />
-            </div>
-
-            {/* Terminal Title */}
-            <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
-              <FaTerminal className="text-cyan-400 text-[9px]" />
-              <span className="tracking-tight lowercase truncate max-w-[130px]">
-                {project.id.replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase()}.app
-              </span>
-            </div>
-
-            {/* Glowing Cyber Badge */}
-            <span
-              className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
-                isFullStack
-                  ? 'text-cyan-300 bg-cyan-950/70 border-cyan-500/40 shadow-[0_0_10px_rgba(0,240,255,0.25)]'
-                  : 'text-purple-300 bg-purple-950/70 border-purple-500/40 shadow-[0_0_10px_rgba(168,85,247,0.25)]'
-              }`}
-            >
-              {isFullStack ? 'Full-Stack' : 'Frontend'}
-            </span>
-          </div>
-
-          {/* Clean Project Thumbnail Preview with Smooth Hover Scaling */}
-          <div
-            onClick={() => onSelect(project)}
-            className="relative aspect-[16/10] my-4 rounded-xl overflow-hidden bg-slate-900/90 border border-white/10 group/thumb cursor-pointer shadow-inner"
-          >
-            <motion.div
-              className="w-full h-full"
-              whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-            >
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover object-top"
-                loading="lazy"
-              />
-            </motion.div>
-
-            {/* Hover Cyber Scanline & Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5 pointer-events-none">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-300 bg-slate-950/90 px-2.5 py-1 rounded-md border border-cyan-400/50 shadow-md">
-                <FaTerminal className="text-[9px]" /> Click to Inspect
-              </span>
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-            </div>
-          </div>
-
-          {/* Project Title & Description */}
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono font-bold tracking-widest text-cyan-400/90 uppercase">
-                {project.module || 'Artifact'}
-              </span>
-              <span className="h-px flex-1 bg-white/10" />
-            </div>
-
-            <h3
-              onClick={() => onSelect(project)}
-              className="text-xl font-black tracking-tight text-slate-100 group-hover:text-cyan-300 transition-colors line-clamp-1 cursor-pointer"
-            >
-              {project.title}
-            </h3>
-
-            <p className="text-slate-400 text-xs sm:text-sm font-sans font-normal leading-relaxed line-clamp-2">
-              {project.description}
-            </p>
-          </div>
-
-          {/* Tech Stack Pill Tags with Distinct Cyber Glow Accents */}
-          {project.techStack && (
-            <div className="flex flex-wrap items-center gap-1.5 my-4 pt-1">
-              {project.techStack.slice(0, 4).map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-white/10 group-hover:border-cyan-500/30 text-[10px] font-mono font-bold text-slate-300 shadow-sm transition-colors"
-                >
-                  {getTechIcon(tech)}
-                  <span>{tech}</span>
-                </span>
-              ))}
-              {project.techStack.length > 4 && (
-                <span className="px-2 py-1 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-[9px] font-mono font-bold text-cyan-300">
-                  +{project.techStack.length - 4}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Direct Action Buttons Bar ("Live Demo" & "Details" Trigger) */}
-        <div className="flex items-center gap-2.5 pt-3.5 border-t border-white/10 mt-2">
-          {project.livelink && (
-            <a
-              href={project.livelink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/35 hover:to-blue-500/35 border border-cyan-400/40 hover:border-cyan-300 text-cyan-300 text-[11px] font-mono font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_0_15px_rgba(0,240,255,0.15)] hover:shadow-[0_0_20px_rgba(0,240,255,0.35)]"
-            >
-              <FaRocket className="text-xs text-cyan-400 shrink-0" />
-              <span>Live Demo</span>
-            </a>
-          )}
-
-          <button
-            type="button"
-            onClick={() => onSelect(project)}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-cyan-400/50 text-slate-200 hover:text-cyan-300 text-[11px] font-mono font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer"
-          >
-            <span>Details</span>
-            <FaTerminal className="text-[10px] text-cyan-400" />
-          </button>
-        </div>
-      </div>
-    </motion.article>
-  );
-};
 
 const Projects = ({ onExploreAll }) => {
   const navigate = useNavigate();
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // Top 3 Featured Projects for 3-Column Responsive Layout
   const featuredProjects = useMemo(() => {
     return projectsData.filter((p) => p.featured !== false).slice(0, 3);
   }, []);
@@ -187,103 +28,63 @@ const Projects = ({ onExploreAll }) => {
     <motion.section
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.8 }}
-      className="pt-32 lg:pt-40 pb-28 px-4 sm:px-6 md:px-10 lg:px-12 max-w-[1440px] mx-auto scroll-mt-36 relative overflow-hidden"
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.5 }}
+      className="pt-28 lg:pt-36 pb-24 px-4 sm:px-6 md:px-10 lg:px-12 max-w-[1440px] mx-auto scroll-mt-32 relative"
       data-purpose="featured-projects-section"
       id="projects"
     >
-      {/* Background Ambient Cyber Glows */}
-      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/3 -left-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[140px] pointer-events-none" />
-
-      {/* Header Block */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16 relative z-10">
-        <div className="space-y-3 max-w-2xl">
-          {/* Cyber Top Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 backdrop-blur-md shadow-[0_0_15px_rgba(0,240,255,0.15)]">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
-            <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.25em] text-cyan-300 uppercase">
-              Featured Engineering Works
-            </span>
-          </div>
-
-          {/* Section Main Title */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-slate-100">
-            Deployed{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500">
-              Artifacts
-            </span>
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 border-b border-white/10 pb-8">
+        <div className="space-y-2.5 max-w-2xl">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400 block">
+            Selected Work
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">
+            Projects
           </h2>
-
-          {/* Section Subtitle */}
-          <p className="text-slate-400 text-xs sm:text-sm font-normal leading-relaxed">
-            Curated high-performance full-stack architectures, modern web apps, and interactive digital
-            experiences engineered for speed, security, and scale.
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Production web applications built with React, Next.js, Node.js, and MongoDB—focused on
+            role-based workflows, clean API boundaries, and responsive interfaces.
           </p>
         </div>
 
-        {/* Featured Counter Metrics */}
-        <div className="flex items-center gap-3 sm:gap-4 bg-slate-950/80 border border-white/10 p-3.5 rounded-2xl backdrop-blur-2xl shadow-xl shrink-0">
-          <div className="px-3 border-r border-white/10 text-center">
-            <span className="text-lg sm:text-xl font-mono font-black text-cyan-400 block">
-              {featuredProjects.length}
-            </span>
-            <span className="text-[9px] font-mono uppercase tracking-wider text-slate-400">Featured</span>
-          </div>
-          <div className="px-3 border-r border-white/10 text-center">
-            <span className="text-lg sm:text-xl font-mono font-black text-purple-400 block">
-              {projectsData.length}
-            </span>
-            <span className="text-[9px] font-mono uppercase tracking-wider text-slate-400">In Archive</span>
-          </div>
-          <div className="px-3 text-center">
-            <span className="text-lg sm:text-xl font-mono font-black text-emerald-400 block">100%</span>
-            <span className="text-[9px] font-mono uppercase tracking-wider text-slate-400">Production</span>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={handleExploreClick}
+          className="self-start md:self-auto inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-300 hover:text-cyan-200 transition-colors cursor-pointer"
+        >
+          <span>All projects ({projectsData.length})</span>
+          <FaArrowRight className="text-[11px]" />
+        </button>
       </div>
 
-      {/* 1. HOMEPAGE FEATURED PROJECTS: 3-COLUMN RESPONSIVE GRID (1440px Desktop-first) */}
-      <div className="relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          {featuredProjects.map((project, index) => (
-            <FeaturedCard
-              key={project.id}
-              project={project}
-              index={index}
-              onSelect={setSelectedProject}
-            />
-          ))}
-        </div>
+      {/* 3-Column Featured Projects Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+        {featuredProjects.map((project, index) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            index={index}
+            onSelect={setSelectedProject}
+            showRepoLinks
+          />
+        ))}
       </div>
 
-      {/* 2. EXPLORE ALL PROJECTS CALL-TO-ACTION (CTA) BUTTON */}
-      <div className="mt-14 sm:mt-16 lg:mt-20 text-center relative z-10 flex flex-col items-center">
-        <div className="relative inline-block group">
-          {/* Animated Ambient Cyber Glow Aura */}
-          <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 blur-lg opacity-60 group-hover:opacity-100 transition duration-500 group-hover:duration-200 animate-pulse-slow pointer-events-none" />
-
-          {/* High-end Cyber-Glass CTA Button */}
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={handleExploreClick}
-            className="relative flex items-center gap-3.5 px-8 sm:px-10 py-4 sm:py-4.5 rounded-2xl bg-slate-950/90 backdrop-blur-2xl border border-cyan-400/50 hover:border-cyan-300 text-slate-100 font-mono text-xs sm:text-sm font-bold tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_30px_rgba(0,240,255,0.25)] group-hover:shadow-[0_0_40px_rgba(0,240,255,0.5)] cursor-pointer"
-          >
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-slate-100 to-purple-300 group-hover:from-cyan-200 group-hover:to-white">
-              EXPLORE ALL PROJECTS ARCHIVE ➔
-            </span>
-          </motion.button>
-        </div>
-
-        <p className="text-[11px] font-mono text-slate-400 mt-3.5 tracking-wider uppercase">
-          Spotlight (Top 3 Works) • View Full Interactive Catalog ({projectsData.length} Systems)
-        </p>
+      {/* Archive CTA */}
+      <div className="mt-12 flex justify-center">
+        <button
+          type="button"
+          onClick={handleExploreClick}
+          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/15 hover:border-cyan-400/50 text-slate-100 hover:text-cyan-300 text-xs font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          <span>View All Projects ({projectsData.length})</span>
+          <FaArrowRight className="text-xs" />
+        </button>
       </div>
 
-      {/* Technical Details Inspection Modal */}
+      {/* Project Details Modal */}
       <ProjectDetailsModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
