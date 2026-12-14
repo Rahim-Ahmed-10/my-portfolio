@@ -15,7 +15,6 @@ const BackToTop = () => {
     };
 
     window.addEventListener('scroll', toggleVisibility);
-    // Initial check
     toggleVisibility();
 
     return () => window.removeEventListener('scroll', toggleVisibility);
@@ -38,11 +37,10 @@ const BackToTop = () => {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[90] p-4 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary text-white shadow-lg shadow-accent-primary/40 cursor-pointer overflow-hidden group border border-white/20"
+          className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[90] p-3.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-lg cursor-pointer overflow-hidden group border border-white/20 transition-colors"
           aria-label="Back to top"
         >
-          <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-full" />
-          <FaArrowUp className="text-xl relative z-10 drop-shadow-md" />
+          <FaArrowUp className="text-base relative z-10" />
         </motion.button>
       )}
     </AnimatePresence>

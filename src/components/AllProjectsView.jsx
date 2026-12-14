@@ -53,7 +53,7 @@ const AllProjectsView = ({ onBack }) => {
   }, [activeTab, searchQuery]);
 
   return (
-    <div className="min-h-screen pt-24 lg:pt-32 pb-24 px-4 sm:px-6 md:px-10 lg:px-12 max-w-[1440px] mx-auto">
+    <div className="min-h-screen pt-24 lg:pt-32 pb-24 px-4 sm:px-6 md:px-10 lg:px-12 max-w-7xl mx-auto">
       {/* Top Bar */}
       <div className="mb-8">
         {onBack ? (
@@ -177,7 +177,7 @@ const AllProjectsView = ({ onBack }) => {
           ) : (
             <div className="py-16 text-center space-y-3 bg-slate-950/60 border border-white/10 rounded-2xl p-8">
               <p className="text-sm font-mono text-slate-300">
-                No projects match "{searchQuery}".
+                No projects match &ldquo;{searchQuery}&rdquo;.
               </p>
               <button
                 type="button"

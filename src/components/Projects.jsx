@@ -30,20 +30,20 @@ const Projects = ({ onExploreAll }) => {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.5 }}
-      className="pt-28 lg:pt-36 pb-24 px-4 sm:px-6 md:px-10 lg:px-12 max-w-[1440px] mx-auto scroll-mt-32 relative"
+      className="pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 px-4 sm:px-6 md:px-10 lg:px-12 max-w-7xl mx-auto scroll-mt-32 relative"
       data-purpose="featured-projects-section"
       id="projects"
     >
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 border-b border-white/10 pb-8">
         <div className="space-y-2.5 max-w-2xl">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400 block">
+          <span className="font-mono text-xs uppercase tracking-widest text-cyan-400 block">
             Selected Work
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">
             Projects
           </h2>
-          <p className="text-slate-400 text-sm leading-relaxed">
+          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
             Production web applications built with React, Next.js, Node.js, and MongoDB—focused on
             role-based workflows, clean API boundaries, and responsive interfaces.
           </p>

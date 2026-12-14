@@ -36,7 +36,7 @@ const AmbientBackground = () => {
         }}
       />
 
-      {/* Fine Grain Overlay (if /noise.svg exists in public/) */}
+      {/* Fine Grain Overlay */}
       <div
         className="absolute inset-0 opacity-[0.025] mix-blend-overlay bg-repeat"
         style={{ backgroundImage: "url('/noise.svg')" }}

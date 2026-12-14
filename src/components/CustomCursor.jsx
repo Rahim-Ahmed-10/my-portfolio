@@ -43,7 +43,7 @@ const CustomCursor = () => {
 
   return (
     <>
-      {/* Outer Glowing Cyber Ring */}
+      {/* Outer Cyber Ring */}
       <motion.div
         className="fixed top-0 left-0 w-10 h-10 border border-cyan-400/80 rounded-full pointer-events-none z-[9999] shadow-[0_0_15px_rgba(0,240,255,0.3)] hidden md:block"
         style={{

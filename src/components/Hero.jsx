@@ -61,7 +61,6 @@ const Hero = () => {
         >
           {/* Availability Badge */}
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-white/10 text-xs font-mono text-slate-300">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
             <span>Open to Junior Full-Stack Roles &amp; Internships</span>
           </div>
 

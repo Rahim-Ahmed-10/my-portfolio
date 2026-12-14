@@ -5,8 +5,8 @@ import Hero from './components/Hero';
 import CustomCursor from './components/CustomCursor';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import Milestones from './components/Milestones';
 
-// Lazy loaded components (Below the fold or heavy)
 const AmbientBackground = lazy(() => import('./components/AmbientBackground'));
 const About = lazy(() => import('./components/About'));
 const Skills = lazy(() => import('./components/Skills'));
@@ -24,6 +24,7 @@ const Home = () => (
       <About />
       <Skills />
       <Projects />
+      <Milestones />
       <Education />
       <Contact />
     </Suspense>
@@ -35,7 +36,6 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
-    // Defer Lenis initialization slightly to improve TTI
     const timer = setTimeout(() => {
       const lenis = new Lenis({
         duration: 1.2,
@@ -61,7 +61,6 @@ function App() {
     };
   }, []);
 
-  // Handle hash changes for Back/Forward navigation and scroll to top on route change
   useEffect(() => {
     if (location.hash) {
       let attempts = 0;
@@ -85,7 +84,7 @@ function App() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="relative bg-surface-primary text-foreground-primary font-sans overflow-x-hidden min-h-screen selection:bg-accent-primary selection:text-white">
+    <div className="relative bg-[#0a0a0a] text-slate-100 font-sans overflow-x-hidden min-h-screen selection:bg-cyan-400/25 selection:text-white">
       <CustomCursor />
       <Suspense fallback={null}>
         <AmbientBackground />
@@ -94,7 +93,7 @@ function App() {
       <Navbar />
 
       <main className="relative z-10 pt-32 pb-20">
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-mono text-cyan-400 text-sm">INITIALIZING SYSTEM...</div>}>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-mono text-cyan-400 text-sm">Loading...</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<AllProjectsView />} />

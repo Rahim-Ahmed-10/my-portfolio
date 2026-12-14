@@ -94,7 +94,6 @@ const SkillCard = ({ skill }) => (
 
 const Skills = () => {
   const [activeTab, setActiveTab] = useState('All');
-  const tags = SKILLS_DATA.map((s) => s.name);
 
   const filteredSkills =
     activeTab === 'All'

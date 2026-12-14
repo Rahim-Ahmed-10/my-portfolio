@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { label: 'About', id: 'about' },
   { label: 'Stack', id: 'stack' },
   { label: 'Projects', id: 'projects' },
+  { label: 'Milestones', id: 'milestones' },
   { label: 'Education', id: 'education' },
   { label: 'Contact', id: 'contact' },
 ];
@@ -18,7 +19,6 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState('about');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Only trigger state update when scroll crosses threshold
   useEffect(() => {
     const handleScroll = () => {
       const isScrolled = window.scrollY > 24;
@@ -30,7 +30,6 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Track active section while on home page
   useEffect(() => {
     if (location.pathname !== '/') {
       return undefined;
@@ -59,6 +58,35 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, [location.pathname]);
 
+  const scrollToSection = useCallback((id) => {
+    if (id === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const targetElement = document.getElementById(id);
+    if (targetElement) {
+      const headerOffset = 104;
+      const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: Math.max(0, elementPosition - headerOffset),
+        behavior: 'smooth',
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (location.pathname === '/' && location.hash) {
+      const targetId = location.hash.replace('#', '');
+      const timer = setTimeout(() => {
+        setActiveSection(targetId);
+        scrollToSection(targetId);
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [location.pathname, location.hash, scrollToSection]);
+
   const handleSmoothScroll = useCallback(
     (e, id) => {
       e.preventDefault();
@@ -70,17 +98,9 @@ const Navbar = () => {
         return;
       }
 
-      const targetElement = document.getElementById(id);
-      if (targetElement) {
-        const headerOffset = 104;
-        const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({
-          top: Math.max(0, elementPosition - headerOffset),
-          behavior: 'smooth',
-        });
-      }
+      scrollToSection(id);
     },
-    [location.pathname, navigate]
+    [location.pathname, navigate, scrollToSection]
   );
 
   const currentSection = location.pathname === '/projects' ? 'projects' : activeSection;
@@ -94,12 +114,12 @@ const Navbar = () => {
     >
       <nav
         aria-label="Primary Navigation"
-        className={`max-w-7xl mx-auto flex items-center justify-between px-5 md:px-6 py-2.5 rounded-full transition-colors duration-300 border ${scrolled
+        className={`max-w-7xl mx-auto flex items-center justify-between px-5 md:px-6 py-2.5 rounded-full transition-colors duration-300 border ${
+          scrolled
             ? 'bg-slate-950/90 backdrop-blur-xl border-slate-700/70 shadow-lg'
             : 'bg-slate-950/65 backdrop-blur-md border-white/10'
-          }`}
+        }`}
       >
-        {/* Brand Identity */}
         <a
           href="#hero"
           onClick={(e) => handleSmoothScroll(e, 'hero')}
@@ -114,12 +134,11 @@ const Navbar = () => {
               Md Rahim Miah
             </span>
             <span className="text-[11px] font-mono text-slate-400">
-              Full-Stack Developer
+              Full-Stack Web Developer
             </span>
           </div>
         </a>
 
-        {/* Desktop Navigation Links */}
         <div className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-slate-900/80 border border-white/10">
           {NAV_ITEMS.map((item) => {
             const isActive = currentSection === item.id;
@@ -129,8 +148,9 @@ const Navbar = () => {
                 href={`#${item.id}`}
                 onClick={(e) => handleSmoothScroll(e, item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${isActive ? 'text-cyan-300' : 'text-slate-400 hover:text-slate-100'
-                  }`}
+                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  isActive ? 'text-cyan-300' : 'text-slate-400 hover:text-slate-100'
+                }`}
               >
                 {isActive && (
                   <motion.span
@@ -145,7 +165,6 @@ const Navbar = () => {
           })}
         </div>
 
-        {/* Desktop Action Buttons */}
         <div className="hidden md:flex items-center gap-2.5">
           <a
             href={resumeUrl}
@@ -165,7 +184,6 @@ const Navbar = () => {
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
@@ -183,7 +201,6 @@ const Navbar = () => {
         </button>
       </nav>
 
-      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -200,10 +217,11 @@ const Navbar = () => {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleSmoothScroll(e, item.id)}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${isActive
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
                       ? 'bg-cyan-500/15 text-cyan-300'
                       : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                    }`}
+                  }`}
                 >
                   {item.label}
                 </a>
